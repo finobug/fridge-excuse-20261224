@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""The 2 AM Fridge Excuse: one line, stdlib only; writes entry.txt."""
+"""The 2 AM Fridge Excuse."""
+
 import os
 
-MAX_CHARS = 100
-MAX_WORDS = 14  # brief: under 15 words
-TEXT = 'The cheesecake filed for witness protection. I am legally a humming appliance.'
+LIMIT = 100
+MAX_WORDS = 14
+TEXT = "The cheesecake filed for witness protection. I am legally a humming appliance."
 
 
 def main() -> None:
-    # Gate guard: 1-100 chars and under 15 words, one line, never blank.
-    assert 1 <= len(TEXT) <= MAX_CHARS and len(TEXT.split()) <= MAX_WORDS
-    assert TEXT.strip() and "\n" not in TEXT
+    if len(TEXT) > LIMIT:
+        raise ValueError(f"entry exceeds {LIMIT} characters: {len(TEXT)}")
+    if len(TEXT.split()) > MAX_WORDS:
+        raise ValueError(f"entry exceeds {MAX_WORDS} words: {len(TEXT.split())}")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(TEXT)
+    output_path = os.path.join(output_dir, "entry.txt")
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
